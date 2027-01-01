@@ -1,0 +1,47 @@
+import { lazy, Suspense, useMemo } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { CssBaseline, ThemeProvider, useMediaQuery } from '@mui/material';
+import { buildTheme } from './theme/theme';
+import { useAppStore } from './store/useAppStore';
+import Layout from './components/Layout';
+import PageLoader from './components/PageLoader';
+import Home from './pages/Home';
+
+const Test = lazy(() => import('./pages/Test'));
+const Results = lazy(() => import('./pages/Results'));
+const Filieres = lazy(() => import('./pages/Filieres'));
+const FiliereDetail = lazy(() => import('./pages/FiliereDetail'));
+const Ecoles = lazy(() => import('./pages/Ecoles'));
+const Mentors = lazy(() => import('./pages/Mentors'));
+const Profile = lazy(() => import('./pages/Profile'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+export default function App() {
+  const themeMode = useAppStore((s) => s.themeMode);
+  const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
+  const mode = themeMode === 'system' ? (prefersDark ? 'dark' : 'light') : themeMode;
+  const theme = useMemo(() => buildTheme(mode), [mode]);
+
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline enableColorScheme />
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="test" element={<Test />} />
+              <Route path="resultats" element={<Results />} />
+              <Route path="filieres" element={<Filieres />} />
+              <Route path="filieres/:id" element={<FiliereDetail />} />
+              <Route path="ecoles" element={<Ecoles />} />
+              <Route path="mentors" element={<Mentors />} />
+              <Route path="profil" element={<Profile />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </ThemeProvider>
+  );
+}

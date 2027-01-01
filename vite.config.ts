@@ -11,7 +11,8 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'prompt',
+      // Les nouvelles versions s'installent d'elles-mêmes : personne ne reste bloqué sur une ancienne version.
+      registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'CAPSULE – Orientation scolaire',
@@ -30,6 +31,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         // PDF et Firebase (lourds) ne sont téléchargés qu'au premier usage, puis mis en cache.
         globIgnores: ['**/og-image.png', '**/jspdf*.js', '**/html2canvas*.js', '**/purify*.js', '**/index.es-*.js', '**/firestore-*.js', '**/firebase-*.js'],

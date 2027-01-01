@@ -1,38 +1,25 @@
-import { Button, Snackbar } from '@mui/material';
+import { Snackbar } from '@mui/material';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
-/** Propose de recharger quand une nouvelle version de l'app est disponible. */
+const CHECK_EVERY_MS = 60 * 60 * 1000;
+
+/** Enregistre le service worker, vérifie les mises à jour chaque heure et signale le mode hors connexion. */
 export default function UpdatePrompt() {
   const {
-    needRefresh: [needRefresh, setNeedRefresh],
     offlineReady: [offlineReady, setOfflineReady],
-    updateServiceWorker,
-  } = useRegisterSW();
+  } = useRegisterSW({
+    onRegisteredSW(_url, registration) {
+      if (registration) setInterval(() => registration.update().catch(() => undefined), CHECK_EVERY_MS);
+    },
+  });
 
   return (
-    <>
-      <Snackbar
-        open={needRefresh}
-        message="Une nouvelle version de CAPSULE est disponible."
-        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-        action={
-          <>
-            <Button color="primary" size="small" onClick={() => updateServiceWorker(true)}>
-              Mettre à jour
-            </Button>
-            <Button color="inherit" size="small" onClick={() => setNeedRefresh(false)}>
-              Plus tard
-            </Button>
-          </>
-        }
-      />
-      <Snackbar
-        open={offlineReady}
-        autoHideDuration={4000}
-        onClose={() => setOfflineReady(false)}
-        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-        message="CAPSULE fonctionne maintenant hors connexion."
-      />
-    </>
+    <Snackbar
+      open={offlineReady}
+      autoHideDuration={4000}
+      onClose={() => setOfflineReady(false)}
+      anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      message="CAPSULE fonctionne maintenant hors connexion."
+    />
   );
 }

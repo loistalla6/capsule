@@ -9,7 +9,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "deploy": "BASE_PATH=/capsule/ npm run build && cp dist/index.html dist/404.html && touch dist/.nojekyll && gh-pages -d dist -t -m \"Déploiement GitHub Pages\""
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -29,6 +30,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "gh-pages": "^6.3.0",
     "jsdom": "^31.3.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",

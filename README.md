@@ -45,8 +45,13 @@ Pour ajouter une filière ou une école, il suffit de compléter `src/data/filie
 
 ## Déploiement
 
-Chaque push sur `main` lance les tests, le build et la mise en ligne sur GitHub Pages
-(`.github/workflows/deploy.yml`).
+```bash
+npm run deploy     # build avec le bon chemin (/capsule/) puis publication sur la branche gh-pages
+```
+
+GitHub Pages sert la branche `gh-pages`. Pour automatiser (tests + déploiement à chaque push),
+copier `ci/github-pages-workflow.yml` dans `.github/workflows/`, passer la source Pages sur
+« GitHub Actions », et pousser avec un jeton qui possède le droit `workflow`.
 
 > Les informations sur les filières et les établissements sont indicatives : les conditions d'admission
 > et les dates de concours changent chaque année.

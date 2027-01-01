@@ -139,17 +139,50 @@ export default function Mentors() {
           ))}
         </CardGrid>
       ) : (
-        <Card sx={{ p: 4, textAlign: 'center' }}>
-          <Typography variant="h6" gutterBottom>
-            {mentors?.length ? 'Aucun mentor pour ce filtre pour le moment' : 'Les premiers mentors arrivent bientôt'}
+        <Card sx={{ p: { xs: 3, md: 4 }, textAlign: 'center' }}>
+          {mentors?.length ? (
+            <>
+              <Typography variant="h6" gutterBottom>
+                Pas encore de mentor pour {filiereFilter && FILIERES_BY_ID[filiereFilter] ? `« ${FILIERES_BY_ID[filiereFilter].nom} »` : 'ce domaine'}
+              </Typography>
+              <Typography color="text.secondary" sx={{ mb: 2, maxWidth: 560, mx: 'auto' }}>
+                D'autres mentors vérifiés peuvent déjà répondre à tes questions sur les concours et la vie étudiante.
+              </Typography>
+              <Button
+                variant="contained"
+                onClick={() => {
+                  setDomaine('');
+                  setParams({}, { replace: true });
+                }}
+              >
+                Voir tous les mentors
+              </Button>
+            </>
+          ) : (
+            <>
+              <Typography variant="h6" gutterBottom>
+                Le mentorat ouvre bientôt
+              </Typography>
+              <Typography color="text.secondary" sx={{ mb: 3, maxWidth: 580, mx: 'auto' }}>
+                Nous vérifions un par un les étudiants et professionnels qui vont répondre à tes questions. Reviens dans quelques jours ! En
+                attendant, le test, les fiches filières et le guide des concours t'aident déjà à avancer.
+              </Typography>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ justifyContent: 'center' }}>
+                <Button component={RouterLink} to="/test" variant="contained">
+                  Passer le test
+                </Button>
+                <Button component={RouterLink} to="/guide" variant="outlined">
+                  Lire le guide des concours
+                </Button>
+              </Stack>
+            </>
+          )}
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 3, pt: 2, borderTop: 1, borderColor: 'divider' }}>
+            Tu es étudiant avancé ou professionnel ?{' '}
+            <Link component={RouterLink} to="/devenir-mentor">
+              Deviens mentor
+            </Link>
           </Typography>
-          <Typography color="text.secondary" sx={{ mb: 2, maxWidth: 560, mx: 'auto' }}>
-            Nous vérifions chaque mentor avant de publier son profil. Tu connais un étudiant ou un professionnel prêt à aider ? Partage-lui la page
-            « Devenir mentor ».
-          </Typography>
-          <Button component={RouterLink} to="/devenir-mentor" variant="contained">
-            Devenir mentor
-          </Button>
         </Card>
       )}
 

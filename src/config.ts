@@ -11,11 +11,11 @@ export const SITE = {
 
 /** Clés web Firebase : publiques par conception, la sécurité repose sur les règles Firestore. */
 export const FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyBYunvxFMEPHuStLJZ5_7RiRIAuWsGQQ0o',
+  apiKey: 'AIzaSyDpy2eOB-fSqoRvBOcFpFL9tY9mbNkq2Zo',
   authDomain: 'capsule-eae59.firebaseapp.com',
   projectId: 'capsule-eae59',
   storageBucket: 'capsule-eae59.firebasestorage.app',
   messagingSenderId: '512394568119',
-  appId: '1:512394568119:web:70ddb20891bb32b57ec832',
-  measurementId: 'G-N42KCMXRSY',
+  appId: '1:512394568119:web:f6955806fcd0f8a77ec832',
+  measurementId: 'G-4X7JTZQLC0',
 };

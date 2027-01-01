@@ -12,7 +12,8 @@ export const SITE = {
 /** Clés web Firebase : publiques par conception, la sécurité repose sur les règles Firestore. */
 export const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyDpy2eOB-fSqoRvBOcFpFL9tY9mbNkq2Zo',
-  authDomain: 'capsule-eae59.firebaseapp.com',
+  // Même domaine que le site : évite le blocage des cookies tiers par Chrome/Safari pendant la connexion Google.
+  authDomain: 'capsule-eae59.web.app',
   projectId: 'capsule-eae59',
   storageBucket: 'capsule-eae59.firebasestorage.app',
   messagingSenderId: '512394568119',

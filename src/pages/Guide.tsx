@@ -33,6 +33,18 @@ const STEPS = [
 
 const FAQ = [
   {
+    q: "Je n'ai pas le bac (ou je ne veux pas de longues études) : quelles options ?",
+    a: "Les centres publics du MINEFOP forment aux métiers dès le BEPC, la 4e année ou le CAP : mécanique auto, soudure, menuiserie, maçonnerie, plomberie, couture, bureautique… (Centres de Formation aux Métiers de Nkongsamba, Nanga-Eboko, Lembe-Yezoum, réseau CFPR et SAR/SM). Les diplômes délivrés sont le CQP et le DQP. Le concours se fait sur test psychotechnique, à partir de 17 ans.",
+  },
+  {
+    q: 'BTS, HND, DQP, CQP : c’est quoi ?',
+    a: "Le BTS (francophone) et le HND (anglophone) se préparent en 2 ans après le bac, dans un institut public ou un institut privé agréé ; l'examen est national et organisé par le MINESUP (session 2026 : centres de Bandjoun, Douala, Garoua, Yaoundé et Ngaoundéré). Le CQP et le DQP sont les diplômes de la formation professionnelle du MINEFOP ; le DQP existe aux niveaux BEPC, probatoire et bac.",
+  },
+  {
+    q: 'Que proposent les Centres de Formation Professionnelle d’Excellence (CFPE) ?',
+    a: "Les CFPE de Douala, Limbé et Sangmélima offraient en 2026 930 places dans 15 spécialités : électrotechnique, électronique industrielle, froid et climatisation, mécanique automobile, fabrication mécanique, soudure-chaudronnerie, plomberie, métiers du bois, maintenance informatique et réseaux, multimédia, bureautique, hôtellerie-restauration, métiers de la beauté, stylisme-modélisme, réparation des machines agricoles. Le bac scientifique est exigé pour les spécialités scientifiques et techniques.",
+  },
+  {
     q: 'Concours ou université : quelle différence ?',
     a: "Les grandes écoles (ENSP, FMSB, ESSEC, ENS…) recrutent sur concours avec un nombre de places limité. Les facultés des universités d'État admettent sur étude de dossier après le bac. Certaines écoles (ENAM, ASTI, IRIC en master) recrutent après une licence : la fac est alors une étape.",
   },
@@ -63,6 +75,11 @@ const SOURCES = [
   { label: '237online – concours d’entrée à l’EMIA', url: 'https://www.237online.com/cameroun-le-concours-dentree-a-lemia-lance/' },
   { label: 'NAHPI – National Higher Polytechnic Institute, Bambili', url: 'https://nahpi.cm' },
   { label: 'Institut Ucac-Icam', url: 'https://ucac-icam.com' },
+  { label: 'MINESUP – liste officielle des institutions privées d’enseignement supérieur autorisées', url: 'https://www.minesup.gov.cm/index.php/2018/02/26/liste-des-institutions-privees-denseignement-superieur-autorisees/' },
+  { label: 'MINESUP – ouverture de l’examen national du BTS, session 2026', url: 'https://www.minesup.gov.cm/index.php/2025/12/23/communique-portant-ouverture-de-lexamen-national-du-brevet-de-technicien-superieur-bts-session-davril-juin-2026/' },
+  { label: 'Infospratiques – concours des CFPE 2026', url: 'https://infospratiques.cm/concours-cfpe-2026/' },
+  { label: 'Infospratiques – concours des CFM 2026', url: 'https://infospratiques.cm/concours-cfm-2026/' },
+  { label: 'AFD – centres de formation professionnelle sectoriels (Douala, Edéa)', url: 'https://www.afd.fr/fr/projets/projet-de-construction-des-centres-de-formation-professionnelle-sectoriels' },
   { label: 'Wikipédia – Université de Maroua, ENSP Maroua, Université de Bamenda, Université des Montagnes, UCAC', url: 'https://fr.wikipedia.org/wiki/Liste_des_universit%C3%A9s_camerounaises' },
 ];
 

@@ -8,8 +8,8 @@ Application web progressive (PWA) qui aide les lycéens camerounais à choisir l
 
 - **Test d'orientation** : 36 questions (modèle RIASEC de Holland), progression sauvegardée, raccourcis clavier.
 - **Résultats** : code d'intérêts, graphique radar, filières classées par compatibilité (profil, série, matières préférées), export **PDF** et partage.
-- **35 fiches filières** : contenu, durée, séries conseillées, matières clés, débouchés, écoles.
-- **49 établissements** (grandes écoles, 11 universités d'État, privés) : recherche par nom, ville, statut et mode d'admission, conditions vérifiées et sites officiels.
+- **47 fiches filières**, dont 12 métiers techniques accessibles avec ou sans bac (mécanique, électricité, froid, soudure, bois, bâtiment, hôtellerie…) : contenu, durée, séries conseillées, matières clés, débouchés, écoles.
+- **90 établissements** (universités, grandes écoles, instituts privés autorisés par le MINESUP, centres MINEFOP) : recherche par nom, ville, statut et mode d'admission, conditions vérifiées et sites officiels.
 - **Guide des concours** : calendrier, démarches, FAQ et sources.
 - **Mentorat réel** : candidature « Devenir mentor », validation manuelle par l'admin, profils publics vérifiés,
   messagerie élève ↔ mentor en temps réel (sans échange de coordonnées), signalement des messages.

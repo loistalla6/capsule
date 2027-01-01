@@ -48,6 +48,12 @@ describe('recommendFilieres', () => {
     expect(withD.score).toBeGreaterThan(withA.score);
   });
 
+  it('propose des métiers techniques à un profil concret sans bac', () => {
+    const scores = computeScores(answersFor({ R: 5, C: 4 }, 1));
+    const top = recommendFilieres(scores, { serie: 'Sans bac' }, 6).map((m) => m.filiere.domaine);
+    expect(top.filter((d) => d === 'Métiers techniques & artisanat').length).toBeGreaterThanOrEqual(3);
+  });
+
   it('keeps scores within 0..99', () => {
     for (const lvl of [1, 3, 5]) {
       for (const m of recommendFilieres(computeScores(answersFor({}, lvl)))) {

@@ -90,6 +90,15 @@ export default function FiliereDetail() {
               </Typography>
             </Stack>
           </Section>
+          {filiere.parcours && filiere.parcours.length > 0 && (
+            <Section title="Comment y accéder ?">
+              <Box component="ol" sx={{ m: 0, pl: 2.5, color: 'text.secondary', '& li': { mb: 0.75 } }}>
+                {filiere.parcours.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </Box>
+            </Section>
+          )}
           <Section title="Débouchés">
             <Box sx={{ display: 'grid', gap: 1, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
               {filiere.debouches.map((d) => (

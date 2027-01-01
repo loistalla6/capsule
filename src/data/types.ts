@@ -3,7 +3,7 @@ export const DIMENSIONS: Dimension[] = ['R', 'I', 'A', 'S', 'E', 'C'];
 
 export type Scores = Record<Dimension, number>;
 
-export type Serie = 'A' | 'C' | 'D' | 'E' | 'TI' | 'F' | 'G' | 'GCE Arts' | 'GCE Science';
+export type Serie = 'A' | 'C' | 'D' | 'E' | 'TI' | 'F' | 'G' | 'GCE Arts' | 'GCE Science' | 'Sans bac';
 export const SERIES: { id: Serie; label: string }[] = [
   { id: 'A', label: 'A – Lettres / Philo' },
   { id: 'C', label: 'C – Maths & Sciences physiques' },
@@ -14,6 +14,7 @@ export const SERIES: { id: Serie; label: string }[] = [
   { id: 'G', label: 'G – Enseignement technique tertiaire' },
   { id: 'GCE Arts', label: 'GCE A-Level – Arts' },
   { id: 'GCE Science', label: 'GCE A-Level – Science' },
+  { id: 'Sans bac', label: 'Pas de bac (BEPC, CAP, probatoire, O-Level)' },
 ];
 
 export type Matiere =
@@ -50,7 +51,8 @@ export type Domaine =
   | 'Économie & Gestion'
   | 'Lettres, Communication & Éducation'
   | 'Arts & Sport'
-  | 'Défense & Sécurité';
+  | 'Défense & Sécurité'
+  | 'Métiers techniques & artisanat';
 
 export interface Question {
   id: string;
@@ -72,12 +74,17 @@ export interface Filiere {
   competences: string[];
   debouches: string[];
   ecoles: string[];
+  /** Niveaux de formation possibles, du plus court au plus long. */
+  parcours?: string[];
 }
 
 export type AccesEcole = 'Concours' | 'Sur dossier' | 'Concours post-licence' | 'Se renseigner';
 
+export type CategorieEcole = 'Université' | 'Grande école' | 'Institut privé agréé' | 'Formation professionnelle';
+
 export interface Ecole {
   id: string;
+  categorie?: CategorieEcole;
   sigle: string;
   nom: string;
   tutelle?: string;

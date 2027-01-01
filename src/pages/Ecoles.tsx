@@ -5,7 +5,8 @@ import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
 import FeedbackDialog from '../components/FeedbackDialog';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import PlaceRounded from '@mui/icons-material/PlaceRounded';
-import { ECOLES } from '../data/ecoles';
+import { categorieOf, ECOLES } from '../data/ecoles';
+import type { CategorieEcole } from '../data/types';
 import { FILIERES } from '../data/filieres';
 import { accesColor, normalize } from '../lib/text';
 import CardGrid from '../components/CardGrid';
@@ -14,12 +15,14 @@ import PageHeader from '../components/PageHeader';
 const VILLES = Array.from(new Set(ECOLES.map((e) => e.ville))).sort((a, b) => a.localeCompare(b));
 const ACCES = ['Concours', 'Sur dossier', 'Concours post-licence', 'Se renseigner'] as const;
 const STATUTS = ['Public', 'Privé', 'Inter-États'] as const;
+const CATEGORIES: CategorieEcole[] = ['Université', 'Grande école', 'Institut privé agréé', 'Formation professionnelle'];
 
 export default function Ecoles() {
   const [q, setQ] = useState('');
   const [ville, setVille] = useState('');
   const [acces, setAcces] = useState('');
   const [statut, setStatut] = useState('');
+  const [categorie, setCategorie] = useState<CategorieEcole | ''>('');
   const [reportOpen, setReportOpen] = useState(false);
 
   const list = useMemo(() => {
@@ -29,15 +32,16 @@ export default function Ecoles() {
         (!ville || e.ville === ville) &&
         (!acces || e.acces === acces) &&
         (!statut || e.statut === statut) &&
+        (!categorie || categorieOf(e) === categorie) &&
         (!needle || normalize([e.sigle, e.nom, e.tutelle ?? '', e.description].join(' ')).includes(needle)),
     );
-  }, [q, ville, acces, statut]);
+  }, [q, ville, acces, statut, categorie]);
 
   return (
     <Container maxWidth="lg">
       <PageHeader
         title="Écoles & universités"
-        subtitle="Grandes écoles, universités d'État et établissements privés : ville, statut, conditions d'admission et site officiel."
+        subtitle="Universités, grandes écoles, instituts privés agréés et centres de formation professionnelle : ville, conditions d'admission et site officiel."
       />
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mb: 3 }}>
         <TextField
@@ -73,6 +77,17 @@ export default function Ecoles() {
         </TextField>
       </Stack>
 
+      <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mb: 2 }}>
+        <Chip label="Tous les types" color={!categorie ? 'primary' : 'default'} onClick={() => setCategorie('')} />
+        {CATEGORIES.map((c) => (
+          <Chip
+            key={c}
+            label={`${c} (${ECOLES.filter((e) => categorieOf(e) === c).length})`}
+            color={categorie === c ? 'primary' : 'default'}
+            onClick={() => setCategorie(categorie === c ? '' : c)}
+          />
+        ))}
+      </Stack>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }} aria-live="polite">
         {list.length} établissement{list.length > 1 ? 's' : ''}
       </Typography>
@@ -94,7 +109,7 @@ export default function Ecoles() {
                 <PlaceRounded sx={{ fontSize: 16 }} />
                 <Typography variant="caption">
                   {e.ville}
-                  {e.pays ? `, ${e.pays}` : ''} · {e.statut}
+                  {e.pays ? `, ${e.pays}` : ''} · {categorieOf(e)} · {e.statut}
                   {e.tutelle ? ` · ${e.tutelle}` : ''}
                 </Typography>
               </Stack>
@@ -124,7 +139,7 @@ export default function Ecoles() {
       </CardGrid>
       {!list.length && <Box sx={{ py: 8, textAlign: 'center', color: 'text.secondary' }}>Aucun établissement trouvé.</Box>}
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 4 }}>
-        Liste non exhaustive. De nombreux instituts privés agréés par le MINESUP proposent aussi des BTS et des licences : vérifie toujours l'agrément d'un établissement privé avant de t'inscrire.
+        Liste non exhaustive : le MINESUP autorise plus de 200 instituts privés (liste officielle sur minesup.gov.cm) et le MINEFOP gère des centres dans toutes les régions. Avant de t'inscrire dans le privé, vérifie que l'établissement ET la filière sont autorisés.
       </Typography>
       <Button color="inherit" size="small" sx={{ mt: 1 }} onClick={() => setReportOpen(true)}>
         Une information est fausse ou manque ? Signale-la

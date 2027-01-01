@@ -1,1 +1,0 @@
-var e=e=>e.toLowerCase().normalize(`NFD`).replace(/[̀-ͯ]/g,``).trim(),t=e=>e===`Sur dossier`?`success`:e===`Se renseigner`?`default`:`warning`;export{e as n,t};

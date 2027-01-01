@@ -2,7 +2,7 @@
 
 Application web progressive (PWA) qui aide les lycéens camerounais à choisir leur voie après le bac.
 
-**En ligne :** https://loistalla6.github.io/capsule/
+**En ligne :** https://capsule-eae59.web.app (Firebase) · miroir : https://loistalla6.github.io/capsule/
 
 ## Fonctionnalités
 

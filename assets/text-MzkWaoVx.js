@@ -1,1 +1,0 @@
-var e=e=>e.toLowerCase().normalize(`NFD`).replace(/[̀-ͯ]/g,``).trim();export{e as t};

@@ -32,7 +32,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         // Le moteur PDF (lourd) n'est téléchargé qu'au premier export, puis mis en cache.
-        globIgnores: ['**/pdf-*.js', '**/index.es-*.js', '**/purify.es-*.js', '**/html2canvas*.js'],
+        globIgnores: ['**/og-image.png', '**/pdf-*.js', '**/index.es-*.js', '**/purify.es-*.js', '**/html2canvas*.js'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => /\/assets\/(pdf|index\.es|purify\.es|html2canvas)/.test(url.pathname),

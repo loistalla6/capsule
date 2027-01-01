@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { Box, Card, Chip, Container, InputAdornment, Link, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Box, Button, Card, Chip, Container, InputAdornment, Link, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
+import FeedbackDialog from '../components/FeedbackDialog';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import PlaceRounded from '@mui/icons-material/PlaceRounded';
 import { ECOLES } from '../data/ecoles';
@@ -19,6 +20,7 @@ export default function Ecoles() {
   const [ville, setVille] = useState('');
   const [acces, setAcces] = useState('');
   const [statut, setStatut] = useState('');
+  const [reportOpen, setReportOpen] = useState(false);
 
   const list = useMemo(() => {
     const needle = normalize(q);
@@ -124,6 +126,10 @@ export default function Ecoles() {
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 4 }}>
         Liste non exhaustive. De nombreux instituts privés agréés par le MINESUP proposent aussi des BTS et des licences : vérifie toujours l'agrément d'un établissement privé avant de t'inscrire.
       </Typography>
+      <Button color="inherit" size="small" sx={{ mt: 1 }} onClick={() => setReportOpen(true)}>
+        Une information est fausse ou manque ? Signale-la
+      </Button>
+      <FeedbackDialog open={reportOpen} onClose={() => setReportOpen(false)} type="erreur" context="Écoles" />
     </Container>
   );
 }

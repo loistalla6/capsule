@@ -31,13 +31,13 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
-        // Le moteur PDF (lourd) n'est téléchargé qu'au premier export, puis mis en cache.
-        globIgnores: ['**/og-image.png', '**/pdf-*.js', '**/index.es-*.js', '**/purify.es-*.js', '**/html2canvas*.js'],
+        // PDF et Firebase (lourds) ne sont téléchargés qu'au premier usage, puis mis en cache.
+        globIgnores: ['**/og-image.png', '**/jspdf*.js', '**/html2canvas*.js', '**/purify*.js', '**/index.es-*.js', '**/firestore-*.js', '**/firebase-*.js'],
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => /\/assets\/(pdf|index\.es|purify\.es|html2canvas)/.test(url.pathname),
+            urlPattern: ({ url }) => /\/assets\/(jspdf|html2canvas|purify|index\.es|firestore|firebase)/.test(url.pathname),
             handler: 'CacheFirst',
-            options: { cacheName: 'capsule-pdf', expiration: { maxEntries: 10 } },
+            options: { cacheName: 'capsule-lazy', expiration: { maxEntries: 10 } },
           },
           {
             urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com',
@@ -54,7 +54,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/jspdf') || id.includes('html2canvas') || id.includes('dompurify')) return 'pdf';
+          if (id.includes('node_modules/@firebase/firestore') || id.includes('node_modules/firebase/firestore')) return 'firestore';
+          if (id.includes('node_modules/@firebase') || id.includes('node_modules/firebase')) return 'firebase';
           if (id.includes('node_modules/@mui') || id.includes('node_modules/@emotion')) return 'mui';
           if (id.includes('node_modules/react')) return 'react';
         },
@@ -65,5 +66,6 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['src/setupTests.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });

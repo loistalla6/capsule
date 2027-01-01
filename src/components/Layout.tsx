@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link as RouterLink, Outlet, useLocation } from 'react-router-dom';
 import {
   AppBar,
@@ -7,8 +7,15 @@ import {
   Box,
   Button,
   Container,
+  Avatar,
+  Divider,
   IconButton,
+  Link,
+  ListItemIcon,
+  Menu,
+  MenuItem,
   Paper,
+  Stack,
   Toolbar,
   Tooltip,
   useMediaQuery,
@@ -23,7 +30,19 @@ import GroupsRounded from '@mui/icons-material/GroupsRounded';
 import MenuBookRounded from '@mui/icons-material/MenuBookRounded';
 import DarkModeRounded from '@mui/icons-material/DarkModeRounded';
 import LightModeRounded from '@mui/icons-material/LightModeRounded';
+import ForumRounded from '@mui/icons-material/ForumRounded';
+import AdminPanelSettingsRounded from '@mui/icons-material/AdminPanelSettingsRounded';
+import VolunteerActivismRounded from '@mui/icons-material/VolunteerActivismRounded';
+import LogoutRounded from '@mui/icons-material/LogoutRounded';
+import AccountCircleRounded from '@mui/icons-material/AccountCircleRounded';
 import Logo from './Logo';
+import Analytics from './Analytics';
+
+// Chargés à la demande : ils tirent Firebase, inutile au premier affichage.
+const FeedbackDialog = lazy(() => import('./FeedbackDialog'));
+const logout = () => import('../firebase/auth').then((m) => m.logout());
+import { useAuth } from '../firebase/useAuth';
+import type { FeedbackType } from '../firebase/types';
 import UpdatePrompt from './UpdatePrompt';
 import { useAppStore } from '../store/useAppStore';
 
@@ -50,6 +69,10 @@ export default function Layout() {
   const setThemeMode = useAppStore((s) => s.setThemeMode);
   const dark = theme.palette.mode === 'dark';
   const mobileNav = NAV.filter((n) => !n.desktopOnly);
+  const { user, isAdmin } = useAuth();
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackType | null>(null);
+  const closeMenu = () => setMenuAnchor(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -75,6 +98,59 @@ export default function Layout() {
                   {n.label}
                 </Button>
               ))}
+            <Tooltip title={user ? 'Mon compte' : 'Se connecter'}>
+              <IconButton onClick={(e) => setMenuAnchor(e.currentTarget)} color="inherit" aria-label="Mon compte">
+                {user ? (
+                  <Avatar src={user.photoURL ?? undefined} sx={{ width: 30, height: 30, bgcolor: 'primary.main', fontSize: 15 }}>
+                    {(user.displayName || user.email || '?')[0].toUpperCase()}
+                  </Avatar>
+                ) : (
+                  <AccountCircleRounded />
+                )}
+              </IconButton>
+            </Tooltip>
+            <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={closeMenu} onClick={closeMenu}>
+              {user && (
+                <MenuItem disabled sx={{ opacity: '1 !important', fontSize: 13 }}>
+                  {user.email}
+                </MenuItem>
+              )}
+              <MenuItem component={RouterLink} to="/messages">
+                <ListItemIcon>
+                  <ForumRounded fontSize="small" />
+                </ListItemIcon>
+                {user ? 'Mes messages' : 'Se connecter'}
+              </MenuItem>
+              <MenuItem component={RouterLink} to="/mentors">
+                <ListItemIcon>
+                  <GroupsRounded fontSize="small" />
+                </ListItemIcon>
+                Mentors
+              </MenuItem>
+              <MenuItem component={RouterLink} to="/devenir-mentor">
+                <ListItemIcon>
+                  <VolunteerActivismRounded fontSize="small" />
+                </ListItemIcon>
+                Devenir mentor
+              </MenuItem>
+              {isAdmin && (
+                <MenuItem component={RouterLink} to="/admin">
+                  <ListItemIcon>
+                    <AdminPanelSettingsRounded fontSize="small" />
+                  </ListItemIcon>
+                  Administration
+                </MenuItem>
+              )}
+              {user && <Divider />}
+              {user && (
+                <MenuItem onClick={() => logout()}>
+                  <ListItemIcon>
+                    <LogoutRounded fontSize="small" />
+                  </ListItemIcon>
+                  Se déconnecter
+                </MenuItem>
+              )}
+            </Menu>
             <Tooltip title={dark ? 'Mode clair' : 'Mode sombre'}>
               <IconButton onClick={() => setThemeMode(dark ? 'light' : 'dark')} color="inherit" aria-label="Changer de thème">
                 {dark ? <LightModeRounded /> : <DarkModeRounded />}
@@ -84,15 +160,27 @@ export default function Layout() {
         </Container>
       </AppBar>
 
-      <Box component="main" sx={{ flex: 1, pb: desktop ? 6 : 12 }}>
+      <Box component="main" sx={{ flex: 1, pb: 6 }}>
         <Outlet />
       </Box>
 
-      {desktop ? (
-        <Box component="footer" sx={{ py: 3, textAlign: 'center', color: 'text.secondary', fontSize: 14, borderTop: 1, borderColor: 'divider' }}>
-          CAPSULE · Orientation scolaire au Cameroun · Informations indicatives, vérifie toujours auprès des établissements.
-        </Box>
-      ) : (
+      <Box
+        component="footer"
+        sx={{ py: 3, px: 2, mb: desktop ? 0 : 8, textAlign: 'center', color: 'text.secondary', fontSize: 14, borderTop: 1, borderColor: 'divider' }}
+      >
+        <Stack direction="row" sx={{ justifyContent: 'center', flexWrap: 'wrap', columnGap: 2, rowGap: 1, mb: 1 }}>
+          <Link component={RouterLink} to="/guide" color="inherit">Guide des concours</Link>
+          <Link component={RouterLink} to="/devenir-mentor" color="inherit">Devenir mentor</Link>
+          <Link component="button" color="inherit" onClick={() => setFeedback('avis')}>Donner mon avis</Link>
+          <Link component="button" color="inherit" onClick={() => setFeedback('contact')}>Contact</Link>
+          <Link component={RouterLink} to="/charte" color="inherit">Charte</Link>
+          <Link component={RouterLink} to="/confidentialite" color="inherit">Confidentialité</Link>
+          <Link component={RouterLink} to="/mentions-legales" color="inherit">Mentions légales</Link>
+        </Stack>
+        CAPSULE · Orientation scolaire au Cameroun · Informations indicatives, vérifie toujours auprès des établissements.
+      </Box>
+
+      {!desktop && (
         <Paper
           elevation={0}
           sx={{ position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 10, borderTop: 1, borderColor: 'divider', pb: 'env(safe-area-inset-bottom)' }}
@@ -104,6 +192,12 @@ export default function Layout() {
           </BottomNavigation>
         </Paper>
       )}
+      {feedback && (
+        <Suspense fallback={null}>
+          <FeedbackDialog open onClose={() => setFeedback(null)} type={feedback} />
+        </Suspense>
+      )}
+      <Analytics />
       <UpdatePrompt />
     </Box>
   );

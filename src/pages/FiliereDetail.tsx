@@ -1,12 +1,14 @@
+import { useState } from 'react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { Box, Breadcrumbs, Button, Card, Chip, Container, Link, Stack, Typography } from '@mui/material';
 import FavoriteRounded from '@mui/icons-material/FavoriteRounded';
 import FavoriteBorderRounded from '@mui/icons-material/FavoriteBorderRounded';
 import ScheduleRounded from '@mui/icons-material/ScheduleRounded';
 import WorkRounded from '@mui/icons-material/WorkRounded';
+import FlagRounded from '@mui/icons-material/FlagRounded';
+import FeedbackDialog from '../components/FeedbackDialog';
 import { FILIERES, FILIERES_BY_ID } from '../data/filieres';
 import { ECOLES_BY_ID } from '../data/ecoles';
-import { MENTORS } from '../data/mentors';
 import { DIMENSION_INFO } from '../data/questions';
 import type { Dimension } from '../data/types';
 import { matchFiliere } from '../lib/riasec';
@@ -34,11 +36,11 @@ export default function FiliereDetail() {
   const toggleFavorite = useAppStore((s) => s.toggleFavorite);
   const lastResult = useAppStore((s) => s.results[0]);
   const profile = useAppStore((s) => s.profile);
+  const [reportOpen, setReportOpen] = useState(false);
 
   if (!filiere) return <NotFound />;
 
   const match = lastResult ? matchFiliere(lastResult.scores, filiere, { serie: profile.serie, matieres: profile.matieres }) : null;
-  const mentors = MENTORS.filter((m) => m.filieres.includes(filiere.id));
   const similar = FILIERES.filter((f) => f.id !== filiere.id && f.code[0] === filiere.code[0]).slice(0, 3);
 
   return (
@@ -170,16 +172,17 @@ export default function FiliereDetail() {
               ))}
             </Stack>
           </Section>
-          {mentors.length > 0 && (
-            <Section title="Parler à un mentor">
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-                {mentors.map((m) => `${m.nom} (${m.metier})`).join(', ')}
-              </Typography>
-              <Button component={RouterLink} to={`/mentors?filiere=${filiere.id}`} variant="outlined" fullWidth>
-                Voir les mentors
-              </Button>
-            </Section>
-          )}
+          <Section title="Parler à un mentor">
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+              Pose tes questions à un étudiant ou un professionnel vérifié de ce domaine.
+            </Typography>
+            <Button component={RouterLink} to={`/mentors?filiere=${filiere.id}`} variant="outlined" fullWidth>
+              Voir les mentors
+            </Button>
+          </Section>
+          <Button color="inherit" size="small" startIcon={<FlagRounded />} onClick={() => setReportOpen(true)}>
+            Signaler une erreur sur cette fiche
+          </Button>
         </Stack>
       </Box>
 
@@ -195,6 +198,7 @@ export default function FiliereDetail() {
           </CardGrid>
         </>
       )}
+      <FeedbackDialog open={reportOpen} onClose={() => setReportOpen(false)} type="erreur" context={`Filière ${filiere.nom}`} />
     </Container>
   );
 }

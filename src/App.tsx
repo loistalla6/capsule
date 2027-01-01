@@ -15,6 +15,13 @@ const Ecoles = lazy(() => import('./pages/Ecoles'));
 const Mentors = lazy(() => import('./pages/Mentors'));
 const Guide = lazy(() => import('./pages/Guide'));
 const Profile = lazy(() => import('./pages/Profile'));
+const BecomeMentor = lazy(() => import('./pages/BecomeMentor'));
+const Messages = lazy(() => import('./pages/Messages'));
+const Thread = lazy(() => import('./pages/Thread'));
+const Admin = lazy(() => import('./pages/Admin'));
+const Charte = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Charte })));
+const Confidentialite = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Confidentialite })));
+const MentionsLegales = lazy(() => import('./pages/Legal').then((m) => ({ default: m.MentionsLegales })));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
@@ -38,6 +45,13 @@ export default function App() {
               <Route path="ecoles" element={<Ecoles />} />
               <Route path="mentors" element={<Mentors />} />
               <Route path="guide" element={<Guide />} />
+              <Route path="devenir-mentor" element={<BecomeMentor />} />
+              <Route path="messages" element={<Messages />} />
+              <Route path="messages/:id" element={<Thread />} />
+              <Route path="admin" element={<Admin />} />
+              <Route path="charte" element={<Charte />} />
+              <Route path="confidentialite" element={<Confidentialite />} />
+              <Route path="mentions-legales" element={<MentionsLegales />} />
               <Route path="profil" element={<Profile />} />
               <Route path="*" element={<NotFound />} />
             </Route>

@@ -10,14 +10,16 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "deploy": "BASE_PATH=/capsule/ npm run build && cp dist/index.html dist/404.html && touch dist/.nojekyll && gh-pages -d dist -t -m \"Déploiement GitHub Pages\"",
-    "deploy:firebase": "npm run build && firebase deploy --only hosting --project capsule-eae59"
+    "deploy": "gh-pages -d scripts/gh-redirect -t -m \"Redirection vers capsule-eae59.web.app\"",
+    "deploy:firebase": "npm run build && firebase deploy --only hosting,firestore --project capsule-eae59",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-capsule \"vitest run --config vitest.rules.config.ts\""
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "firebase": "^13.5.1",
     "jspdf": "^4.2.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -25,6 +27,7 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",

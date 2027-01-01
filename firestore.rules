@@ -1,0 +1,151 @@
+rules_version = '2';
+
+// Règles de sécurité CAPSULE.
+// Principe : tout est refusé par défaut ; chaque collection ouvre uniquement ce qui est nécessaire.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Doit correspondre à SITE.admins dans src/config.ts
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['loistalla6@gmail.com'];
+    }
+
+    function str(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    function mentorDoc(uid) {
+      return /databases/$(database)/documents/mentors/$(uid);
+    }
+
+    function isActiveMentor(uid) {
+      return exists(mentorDoc(uid)) && get(mentorDoc(uid)).data.active == true;
+    }
+
+    function validApplication(d) {
+      return str(d.nom, 2, 80)
+        && str(d.telephone, 0, 30)
+        && str(d.metier, 2, 80)
+        && str(d.employeur, 0, 100)
+        && str(d.domaine, 1, 60)
+        && d.filieres is list && d.filieres.size() <= 10
+        && str(d.ville, 1, 60)
+        && str(d.parcours, 20, 2000)
+        && d.sujets is list && d.sujets.size() <= 8
+        && str(d.preuve, 0, 300)
+        && str(d.disponibilites, 0, 200)
+        && d.charte == true;
+    }
+
+    // ——— Candidatures : le candidat voit et modifie la sienne, l'admin voit tout ———
+    match /mentorApplications/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && validApplication(request.resource.data)
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      // Le candidat peut corriger sa candidature tant qu'elle est en attente, ou la renvoyer après un refus.
+      allow update: if isAdmin() || (
+        signedIn()
+        && request.auth.uid == uid
+        && resource.data.status in ['pending', 'rejected']
+        && validApplication(request.resource.data)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // ——— Profils publics des mentors : écrits uniquement par l'admin ———
+    match /mentors/{uid} {
+      allow read: if resource.data.active == true || isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if isAdmin();
+    }
+
+    // ——— Messagerie élève ↔ mentor ———
+    match /threads/{threadId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid in resource.data.participants);
+
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.mentorUid != request.auth.uid
+        && isActiveMentor(request.resource.data.mentorUid)
+        && request.resource.data.mentorName == get(mentorDoc(request.resource.data.mentorUid)).data.nom
+        && request.resource.data.participants == [request.auth.uid, request.resource.data.mentorUid]
+        && str(request.resource.data.studentName, 1, 80)
+        && str(request.resource.data.subject, 3, 120)
+        && str(request.resource.data.lastMessage, 1, 140)
+        && request.resource.data.lastAuthorUid == request.auth.uid;
+
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessageAt', 'lastMessage', 'lastAuthorUid'])
+        && request.resource.data.lastAuthorUid == request.auth.uid
+        && str(request.resource.data.lastMessage, 1, 140);
+
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        function thread() {
+          return get(/databases/$(database)/documents/threads/$(threadId)).data;
+        }
+
+        allow read: if isAdmin() || (signedIn() && request.auth.uid in thread().participants);
+
+        // Un mentor suspendu ne peut plus écrire.
+        allow create: if signedIn()
+          && request.auth.uid in thread().participants
+          && (request.auth.uid == thread().studentUid || isActiveMentor(request.auth.uid))
+          && request.resource.data.keys().hasOnly(['authorUid', 'text', 'createdAt'])
+          && request.resource.data.authorUid == request.auth.uid
+          && str(request.resource.data.text, 1, 2000)
+          && request.resource.data.createdAt == request.time;
+
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // ——— Signalements : créés par les utilisateurs connectés, lus par l'admin ———
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['reporterUid', 'threadId', 'messageId', 'reason', 'status', 'createdAt'])
+        && request.resource.data.reporterUid == request.auth.uid
+        && str(request.resource.data.threadId, 1, 100)
+        && str(request.resource.data.messageId, 0, 100)
+        && str(request.resource.data.reason, 3, 500)
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ——— Avis, erreurs signalées et messages de contact ———
+    match /feedback/{feedbackId} {
+      allow create: if request.resource.data.keys().hasOnly(['type', 'message', 'page', 'contact', 'uid', 'status', 'createdAt'])
+        && request.resource.data.type in ['erreur', 'avis', 'contact']
+        && str(request.resource.data.message, 5, 2000)
+        && str(request.resource.data.page, 0, 200)
+        && str(request.resource.data.contact, 0, 200)
+        && (request.resource.data.uid == null || (signedIn() && request.resource.data.uid == request.auth.uid))
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

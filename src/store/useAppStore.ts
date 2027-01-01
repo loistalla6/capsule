@@ -20,14 +20,8 @@ export interface TestResult {
   code: string;
 }
 
-export interface MentorRequest {
-  id: string;
-  mentorId: string;
-  message: string;
-  date: string;
-}
-
 export type ThemeMode = 'light' | 'dark' | 'system';
+export type Consent = 'unknown' | 'granted' | 'denied';
 
 interface AppState {
   profile: Profile;
@@ -35,8 +29,8 @@ interface AppState {
   currentQuestion: number;
   results: TestResult[];
   favorites: string[];
-  mentorRequests: MentorRequest[];
   themeMode: ThemeMode;
+  analyticsConsent: Consent;
 
   updateProfile: (patch: Partial<Profile>) => void;
   answer: (questionId: string, value: number) => void;
@@ -45,8 +39,8 @@ interface AppState {
   resetTest: () => void;
   deleteResult: (id: string) => void;
   toggleFavorite: (filiereId: string) => void;
-  addMentorRequest: (mentorId: string, message: string) => void;
   setThemeMode: (mode: ThemeMode) => void;
+  setAnalyticsConsent: (c: Consent) => void;
   resetAll: () => void;
 }
 
@@ -60,8 +54,8 @@ const initial = {
   currentQuestion: 0,
   results: [] as TestResult[],
   favorites: [] as string[],
-  mentorRequests: [] as MentorRequest[],
   themeMode: 'system' as ThemeMode,
+  analyticsConsent: 'unknown' as Consent,
 };
 
 export const useAppStore = create<AppState>()(
@@ -80,15 +74,20 @@ export const useAppStore = create<AppState>()(
       deleteResult: (id) => set((s) => ({ results: s.results.filter((r) => r.id !== id) })),
       toggleFavorite: (id) =>
         set((s) => ({ favorites: s.favorites.includes(id) ? s.favorites.filter((f) => f !== id) : [...s.favorites, id] })),
-      addMentorRequest: (mentorId, message) =>
-        set((s) => ({ mentorRequests: [{ id: uid(), mentorId, message, date: new Date().toISOString() }, ...s.mentorRequests] })),
       setThemeMode: (themeMode) => set({ themeMode }),
-      resetAll: () => set({ ...initial }),
+      setAnalyticsConsent: (analyticsConsent) => set({ analyticsConsent }),
+      resetAll: () => set((s) => ({ ...initial, analyticsConsent: s.analyticsConsent })),
     }),
     {
       name: 'capsule-store',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => localStorage),
+      // v1 → v2 : suppression des demandes de mentorat locales (remplacées par la messagerie en ligne).
+      migrate: (persisted) => {
+        const { mentorRequests: _removed, ...rest } = (persisted ?? {}) as Record<string, unknown>;
+        void _removed;
+        return { ...initial, ...rest } as unknown as AppState;
+      },
     },
   ),
 );

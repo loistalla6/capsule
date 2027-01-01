@@ -27,7 +27,6 @@ import {
 import DeleteOutlineRounded from '@mui/icons-material/DeleteOutlineRounded';
 import { MATIERES, SERIES } from '../data/types';
 import { FILIERES_BY_ID } from '../data/filieres';
-import { MENTORS } from '../data/mentors';
 import { useAppStore, type Classe, type ThemeMode } from '../store/useAppStore';
 import PageHeader from '../components/PageHeader';
 
@@ -37,7 +36,6 @@ export default function Profile() {
   const profile = useAppStore((s) => s.profile);
   const results = useAppStore((s) => s.results);
   const favorites = useAppStore((s) => s.favorites);
-  const requests = useAppStore((s) => s.mentorRequests);
   const themeMode = useAppStore((s) => s.themeMode);
   const { updateProfile, deleteResult, toggleFavorite, setThemeMode, resetAll } = useAppStore.getState();
   const [confirmReset, setConfirmReset] = useState(false);
@@ -47,7 +45,7 @@ export default function Profile() {
 
   return (
     <Container maxWidth="md">
-      <PageHeader title="Mon profil" subtitle="Tes informations restent sur ton appareil. Elles servent à personnaliser tes recommandations." />
+      <PageHeader title="Mon profil" subtitle="Ces informations restent sur ton appareil et servent à personnaliser tes recommandations." />
 
       <Stack spacing={2}>
         <Card sx={{ p: 3 }}>
@@ -140,25 +138,22 @@ export default function Profile() {
           )}
         </Card>
 
-        {requests.length > 0 && (
-          <Card sx={{ p: 3 }}>
-            <Typography variant="h6" component="h2" gutterBottom>
-              Mes questions aux mentors
-            </Typography>
-            <Stack spacing={1.5}>
-              {requests.map((r) => (
-                <Box key={r.id} sx={{ p: 1.5, border: 1, borderColor: 'divider', borderRadius: 2 }}>
-                  <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                    {MENTORS.find((m) => m.id === r.mentorId)?.nom ?? 'Mentor'} · {new Date(r.date).toLocaleDateString('fr-FR')}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-wrap' }}>
-                    {r.message}
-                  </Typography>
-                </Box>
-              ))}
-            </Stack>
-          </Card>
-        )}
+        <Card sx={{ p: 3 }}>
+          <Typography variant="h6" component="h2" gutterBottom>
+            Mentorat
+          </Typography>
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
+            <Button component={RouterLink} to="/messages" variant="outlined">
+              Mes messages
+            </Button>
+            <Button component={RouterLink} to="/mentors">
+              Trouver un mentor
+            </Button>
+            <Button component={RouterLink} to="/devenir-mentor" color="inherit">
+              Devenir mentor
+            </Button>
+          </Stack>
+        </Card>
 
         <Card sx={{ p: 3 }}>
           <Typography variant="h6" component="h2" gutterBottom>
@@ -183,7 +178,7 @@ export default function Profile() {
       <Dialog open={confirmReset} onClose={() => setConfirmReset(false)}>
         <DialogTitle>Effacer toutes tes données ?</DialogTitle>
         <DialogContent>
-          <DialogContentText>Profil, résultats, favoris et demandes seront supprimés de cet appareil. Cette action est définitive.</DialogContentText>
+          <DialogContentText>Profil, résultats et favoris seront supprimés de cet appareil (ton compte en ligne et tes messages ne sont pas concernés). Cette action est définitive.</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirmReset(false)}>Annuler</Button>

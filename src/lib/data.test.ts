@@ -1,6 +1,5 @@
 import { ECOLES_BY_ID } from '../data/ecoles';
 import { FILIERES } from '../data/filieres';
-import { MENTORS } from '../data/mentors';
 import { QUESTIONS } from '../data/questions';
 
 describe('données', () => {
@@ -18,8 +17,4 @@ describe('données', () => {
     for (const f of FILIERES) expect(f.code).toMatch(/^[RIASEC]{2,3}$/);
   });
 
-  it('links mentors to existing filières', () => {
-    const ids = new Set(FILIERES.map((f) => f.id));
-    for (const m of MENTORS) for (const f of m.filieres) expect(ids.has(f)).toBe(true);
-  });
 });

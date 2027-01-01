@@ -49,7 +49,8 @@ export type Domaine =
   | 'Droit & Politique'
   | 'Économie & Gestion'
   | 'Lettres, Communication & Éducation'
-  | 'Arts & Sport';
+  | 'Arts & Sport'
+  | 'Défense & Sécurité';
 
 export interface Question {
   id: string;
@@ -73,7 +74,7 @@ export interface Filiere {
   ecoles: string[];
 }
 
-export type AccesEcole = 'Concours' | 'Sur dossier' | 'Concours post-licence';
+export type AccesEcole = 'Concours' | 'Sur dossier' | 'Concours post-licence' | 'Se renseigner';
 
 export interface Ecole {
   id: string;
@@ -85,6 +86,10 @@ export interface Ecole {
   statut: 'Public' | 'Privé' | 'Inter-États';
   acces: AccesEcole;
   description: string;
+  /** Site officiel, uniquement s'il a été vérifié. */
+  site?: string;
+  /** Précision sur l'admission (conditions vérifiées, avec l'année de la source). */
+  admission?: string;
 }
 
 export interface Mentor {

@@ -15,7 +15,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['SVT', 'Physique-Chimie', 'Mathématiques'],
     competences: ['Rigueur scientifique', 'Résistance au stress', 'Écoute', 'Mémoire'],
     debouches: ['Médecin généraliste', 'Médecin spécialiste', 'Chirurgien', 'Médecin de santé publique', 'Chercheur biomédical'],
-    ecoles: ['fmsb', 'fmsp-douala', 'fhs-buea'],
+    ecoles: ['fmsb', 'fmsp-douala', 'fhs-buea', 'udm'],
   },
   {
     id: 'pharmacie',
@@ -30,7 +30,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Physique-Chimie', 'SVT'],
     competences: ['Précision', 'Chimie', 'Sens du contact', 'Sens des responsabilités'],
     debouches: ["Pharmacien d'officine", 'Pharmacien hospitalier', 'Industrie pharmaceutique', "Biologiste en laboratoire d'analyses"],
-    ecoles: ['fmsb', 'fmsp-douala'],
+    ecoles: ['fmsb', 'fmsp-douala', 'udm'],
   },
   {
     id: 'soins-infirmiers',
@@ -45,7 +45,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['SVT', 'Français'],
     competences: ['Empathie', 'Sang-froid', 'Travail en équipe', 'Organisation'],
     debouches: ['Infirmier(ère) diplômé(e) d’État', 'Sage-femme (après spécialisation)', 'Infirmier de santé publique', 'Technicien de laboratoire'],
-    ecoles: ['fmsp-douala', 'fhs-buea'],
+    ecoles: ['fmsp-douala', 'fhs-buea', 'udm'],
   },
   {
     id: 'veterinaire',
@@ -60,7 +60,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['SVT', 'Physique-Chimie'],
     competences: ['Biologie', "Goût pour le terrain", 'Calme', 'Observation'],
     debouches: ['Vétérinaire praticien', 'Inspecteur sanitaire', "Conseiller en élevage", 'Recherche vétérinaire'],
-    ecoles: ['esmv'],
+    ecoles: ['esmv', 'udm'],
   },
 
   // ——— Ingénierie & Numérique ———
@@ -77,7 +77,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Mathématiques', 'Informatique', 'Physique-Chimie'],
     competences: ['Logique', 'Autonomie', 'Curiosité', 'Anglais technique'],
     debouches: ['Développeur web / mobile', 'Ingénieur logiciel', 'Administrateur systèmes', 'Expert cybersécurité', 'Chef de projet digital'],
-    ecoles: ['ensp', 'enspd', 'iut-fv', 'iut-douala', 'uy1', 'univ-buea'],
+    ecoles: ['ensp', 'enspd', 'iut-fv', 'iut-douala', 'uy1', 'univ-buea', 'nahpi', 'enspm', 'iut-ndere', 'ucac-icam', 'ict-university'],
   },
   {
     id: 'data-ia',
@@ -92,7 +92,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Mathématiques', 'Informatique'],
     competences: ['Abstraction', 'Statistiques', 'Programmation', 'Esprit critique'],
     debouches: ['Data analyst', 'Data scientist', 'Ingénieur IA', 'Actuaire', 'Enseignant-chercheur'],
-    ecoles: ['uy1', 'ensp', 'univ-buea'],
+    ecoles: ['uy1', 'ensp', 'univ-buea', 'issea'],
   },
   {
     id: 'telecoms',
@@ -107,7 +107,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Mathématiques', 'Physique-Chimie', 'Informatique'],
     competences: ['Électronique', 'Réseaux', 'Résolution de pannes', 'Rigueur'],
     debouches: ['Ingénieur télécoms', 'Technicien réseaux', 'Architecte réseaux', 'Consultant opérateur'],
-    ecoles: ['enspt', 'ensp', 'iut-fv'],
+    ecoles: ['enspt', 'ensp', 'iut-fv', 'enspm', 'nahpi'],
   },
   {
     id: 'genie-civil',
@@ -122,7 +122,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Mathématiques', 'Physique-Chimie'],
     competences: ['Calcul', 'Vision dans l’espace', 'Leadership de chantier', 'Sécurité'],
     debouches: ['Ingénieur structure', 'Conducteur de travaux', 'Géomètre-topographe', "Chef de projet BTP"],
-    ecoles: ['ensp', 'enspd', 'enstp', 'iut-douala'],
+    ecoles: ['ensp', 'enspd', 'enstp', 'iut-douala', 'enspm', 'nahpi', 'iut-ndere'],
   },
   {
     id: 'genie-electrique',
@@ -137,7 +137,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Physique-Chimie', 'Mathématiques'],
     competences: ['Électricité', 'Sécurité', 'Dépannage', 'Travail de terrain'],
     debouches: ['Ingénieur électricien', 'Installateur solaire', 'Technicien de maintenance', 'Automaticien'],
-    ecoles: ['ensp', 'enspd', 'iut-douala', 'iut-fv'],
+    ecoles: ['ensp', 'enspd', 'iut-douala', 'iut-fv', 'enspm', 'nahpi'],
   },
   {
     id: 'mines-geologie',
@@ -152,7 +152,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['SVT', 'Physique-Chimie', 'Mathématiques'],
     competences: ['Observation', 'Goût du terrain', 'Cartographie', 'Chimie'],
     debouches: ['Géologue', 'Ingénieur des mines', 'Technicien pétrolier', 'Expert environnement minier'],
-    ecoles: ['egem', 'uy1'],
+    ecoles: ['egem', 'uy1', 'ensmip', 'nahpi'],
   },
   {
     id: 'architecture',
@@ -199,7 +199,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Physique-Chimie', 'SVT', 'Mathématiques'],
     competences: ['Chimie', 'Procédés', 'Qualité', 'Esprit d’entreprise'],
     debouches: ['Ingénieur agroalimentaire', 'Responsable qualité', 'Chef de production', 'Créateur d’unité de transformation'],
-    ecoles: ['ensai'],
+    ecoles: ['ensai', 'ucac-icam'],
   },
   {
     id: 'sciences-biologiques',
@@ -214,7 +214,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['SVT', 'Physique-Chimie'],
     competences: ['Méthode scientifique', 'Observation', 'Rédaction', 'Travail de laboratoire'],
     debouches: ['Biologiste', 'Technicien de laboratoire', "Chargé d'études environnement", 'Enseignant'],
-    ecoles: ['uy1', 'univ-douala', 'univ-buea'],
+    ecoles: ['uy1', 'univ-douala', 'univ-buea', 'univ-dschang', 'univ-ngaoundere', 'iut-ndere'],
   },
 
   // ——— Droit & Politique ———
@@ -231,7 +231,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Français', 'Philosophie', 'Histoire-Géographie'],
     competences: ['Argumentation', 'Rédaction', 'Mémoire', 'Esprit critique'],
     debouches: ['Avocat', 'Magistrat (via ENAM)', 'Juriste d’entreprise', 'Notaire / huissier', 'Fonctionnaire'],
-    ecoles: ['uy2', 'univ-douala', 'univ-buea'],
+    ecoles: ['uy2', 'univ-douala', 'univ-buea', 'univ-dschang', 'ucac'],
   },
   {
     id: 'relations-internationales',
@@ -278,7 +278,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Mathématiques', 'Économie'],
     competences: ['Analyse', 'Chiffres', 'Synthèse', 'Vision globale'],
     debouches: ['Économiste', 'Analyste financier', 'Chargé de clientèle bancaire', 'Contrôleur de gestion'],
-    ecoles: ['uy2', 'univ-douala', 'essec', 'univ-buea'],
+    ecoles: ['uy2', 'univ-douala', 'essec', 'univ-buea', 'univ-dschang', 'ucac'],
   },
   {
     id: 'comptabilite-finance',
@@ -340,7 +340,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Français', 'Mathématiques', 'Histoire-Géographie', 'SVT'],
     competences: ['Pédagogie', 'Patience', 'Aisance orale', 'Maîtrise de sa discipline'],
     debouches: ['Professeur de lycée', "Professeur de l'enseignement technique", 'Conseiller pédagogique', 'Inspecteur'],
-    ecoles: ['ens-yaounde', 'enset-douala'],
+    ecoles: ['ens-yaounde', 'enset-douala', 'httc-bambili', 'htttc-bambili', 'ens-bertoua'],
   },
   {
     id: 'langues-traduction',
@@ -370,7 +370,7 @@ export const FILIERES: Filiere[] = [
     matieres: ['Philosophie', 'Français', 'SVT'],
     competences: ['Écoute', 'Analyse', 'Empathie', 'Discrétion'],
     debouches: ['Psychologue', "Conseiller d'orientation", 'Chargé de ressources humaines', 'Travailleur social'],
-    ecoles: ['uy1', 'univ-douala', 'univ-buea'],
+    ecoles: ['uy1', 'univ-douala', 'univ-buea', 'ucac'],
   },
 
   // ——— Arts & Sport ———
@@ -403,6 +403,142 @@ export const FILIERES: Filiere[] = [
     competences: ['Condition physique', 'Pédagogie', 'Leadership', 'Esprit d’équipe'],
     debouches: ["Professeur d'EPS", 'Entraîneur sportif', "Conseiller de jeunesse et d'animation", 'Préparateur physique'],
     ecoles: ['injs'],
+  },
+  // ——— Filières ajoutées (recherches vérifiées, janvier 2027) ———
+  {
+    id: 'statistique',
+    nom: 'Statistique & économie appliquée',
+    domaine: 'Économie & Gestion',
+    code: 'ICE',
+    resume: 'Mesurer, prévoir et éclairer les décisions avec les chiffres.',
+    description:
+      "L'ISSEA de Yaoundé forme des ingénieurs statisticiens économistes (5 ans) et des analystes statisticiens (bac +3), très recherchés par les instituts de statistique, les banques centrales, les ministères et les organisations internationales.",
+    duree: '3 ans (AS) ou 5 ans (ISE)',
+    series: ['C', 'D', 'E', 'GCE Science'],
+    matieres: ['Mathématiques', 'Économie', 'Informatique'],
+    competences: ['Mathématiques solides', 'Rigueur', 'Programmation', 'Esprit de synthèse'],
+    debouches: ['Statisticien économiste', 'Analyste à la banque centrale', 'Chargé d’études', 'Data analyst', 'Actuaire'],
+    ecoles: ['issea', 'uy2'],
+  },
+  {
+    id: 'chirurgie-dentaire',
+    nom: 'Chirurgie dentaire',
+    domaine: 'Santé',
+    code: 'IRS',
+    resume: 'Soigner les dents et la bouche, avec précision et habileté.',
+    description:
+      "Le chirurgien-dentiste prévient et traite les maladies bucco-dentaires. La formation combine sciences médicales et beaucoup de travaux pratiques demandant une grande dextérité.",
+    duree: '6 ans (doctorat)',
+    series: ['C', 'D', 'GCE Science'],
+    matieres: ['SVT', 'Physique-Chimie'],
+    competences: ['Dextérité', 'Précision', 'Contact humain', 'Calme'],
+    debouches: ['Chirurgien-dentiste', 'Orthodontiste (spécialisation)', 'Dentiste hospitalier'],
+    ecoles: ['fmsb', 'udm'],
+  },
+  {
+    id: 'techniques-medicales',
+    nom: 'Techniques médicales (laboratoire, imagerie, kiné)',
+    domaine: 'Santé',
+    code: 'RIS',
+    resume: 'Analyser, examiner et rééduquer aux côtés des médecins.',
+    description:
+      "Biologie médicale, imagerie (radiologie, échographie), kinésithérapie, équipements biomédicaux : des métiers techniques indispensables au diagnostic et aux soins, accessibles en 3 ans.",
+    duree: '2 à 3 ans (DUT / licence)',
+    series: ['C', 'D', 'F', 'GCE Science'],
+    matieres: ['SVT', 'Physique-Chimie'],
+    competences: ['Rigueur', 'Maîtrise des appareils', 'Sens du patient', 'Organisation'],
+    debouches: ['Technicien de laboratoire', "Manipulateur d'imagerie médicale", 'Kinésithérapeute', 'Technicien biomédical'],
+    ecoles: ['fhs-buea', 'udm', 'iut-ndere'],
+  },
+  {
+    id: 'genie-mecanique',
+    nom: 'Génie mécanique, industriel & maintenance',
+    domaine: 'Ingénierie & Numérique',
+    code: 'RIC',
+    resume: 'Concevoir, produire et entretenir machines et usines.',
+    description:
+      "Conception mécanique, production, maintenance industrielle et automobile, qualité. Les usines, brasseries, cimenteries, ports et mines ont besoin de techniciens et d'ingénieurs qualifiés.",
+    duree: '2 ans (DUT) à 5 ans (ingénieur)',
+    series: ['C', 'E', 'F', 'GCE Science'],
+    matieres: ['Mathématiques', 'Physique-Chimie'],
+    competences: ['Mécanique', 'Dessin technique', 'Dépannage', 'Sécurité'],
+    debouches: ['Ingénieur mécanique', 'Technicien de maintenance', 'Responsable de production', 'Ingénieur qualité'],
+    ecoles: ['ensp', 'enspd', 'nahpi', 'ucac-icam', 'iut-douala', 'iut-fv', 'iut-ndere'],
+  },
+  {
+    id: 'genie-procedes',
+    nom: 'Génie des procédés & chimie industrielle',
+    domaine: 'Ingénierie & Numérique',
+    code: 'IRC',
+    resume: 'Transformer la matière : chimie, énergie, eau, pétrole.',
+    description:
+      "Le génie des procédés conçoit et pilote les installations qui transforment les matières premières : raffinage, traitement de l'eau, cosmétiques, ciment, agroalimentaire.",
+    duree: '3 à 5 ans',
+    series: ['C', 'D', 'E', 'GCE Science'],
+    matieres: ['Physique-Chimie', 'Mathématiques'],
+    competences: ['Chimie', 'Calcul', 'Sécurité industrielle', 'Analyse'],
+    debouches: ['Ingénieur procédés', 'Chimiste industriel', 'Responsable traitement des eaux', 'Ingénieur HSE'],
+    ecoles: ['ucac-icam', 'enspd', 'ensai'],
+  },
+  {
+    id: 'halieutique',
+    nom: 'Sciences halieutiques & aquaculture',
+    domaine: 'Sciences & Agronomie',
+    code: 'RIS',
+    resume: 'Développer la pêche et l’élevage de poissons durablement.',
+    description:
+      "Biologie des poissons, aquaculture, gestion des pêches et des zones côtières. Un secteur d'avenir pour la sécurité alimentaire, avec des possibilités d'entrepreneuriat (piscicultures).",
+    duree: '3 ans (ingénieur des travaux) à 5 ans (ingénieur halieute)',
+    series: ['C', 'D', 'GCE Science'],
+    matieres: ['SVT', 'Physique-Chimie'],
+    competences: ['Biologie', 'Goût du terrain', 'Gestion', 'Sens pratique'],
+    debouches: ['Ingénieur halieute', 'Aquaculteur / pisciculteur', 'Agent des pêches', 'Gestionnaire du littoral'],
+    ecoles: ['ish'],
+  },
+  {
+    id: 'eaux-forets-environnement',
+    nom: 'Eaux, forêts & environnement',
+    domaine: 'Sciences & Agronomie',
+    code: 'RIS',
+    resume: 'Protéger les forêts, la faune et les ressources en eau.',
+    description:
+      "Gestion forestière, faune, aires protégées, environnement et climat. Le Cameroun possède une grande partie de la forêt du bassin du Congo : des métiers de terrain utiles et engagés.",
+    duree: '3 à 5 ans',
+    series: ['C', 'D', 'GCE Science'],
+    matieres: ['SVT', 'Histoire-Géographie', 'Physique-Chimie'],
+    competences: ['Goût du terrain', 'Écologie', 'Cartographie', 'Endurance'],
+    debouches: ['Ingénieur des eaux et forêts', 'Conservateur de parc', "Chargé d'études environnement", 'Expert climat'],
+    ecoles: ['fasa', 'univ-bertoua', 'uy1'],
+  },
+  {
+    id: 'enseignement-primaire',
+    nom: 'Enseignement primaire (instituteur)',
+    domaine: 'Lettres, Communication & Éducation',
+    code: 'SAC',
+    resume: 'Apprendre à lire, écrire et compter aux enfants.',
+    description:
+      "Les ENIEG forment les instituteurs de l'enseignement général (bac exigé) et les ENIET ceux de l'enseignement technique. Concours organisé chaque année dans les chefs-lieux de région.",
+    duree: '1 à 3 ans selon le diplôme d’entrée',
+    series: ['A', 'C', 'D', 'E', 'F', 'G', 'TI', 'GCE Arts', 'GCE Science'],
+    matieres: ['Français', 'Mathématiques', 'Histoire-Géographie'],
+    competences: ['Patience', 'Pédagogie', 'Sens de l’organisation', 'Bienveillance'],
+    debouches: ['Instituteur', "Instituteur de l'enseignement technique", 'Directeur d’école', 'Conseiller pédagogique'],
+    ecoles: ['enieg'],
+  },
+  {
+    id: 'officier',
+    nom: 'Carrières militaires (officier)',
+    domaine: 'Défense & Sécurité',
+    code: 'ERS',
+    resume: 'Commander et servir dans les forces de défense.',
+    description:
+      "L'EMIA forme les officiers de l'Armée de terre, de la Marine, de l'Armée de l'air et de la Gendarmerie. Le concours exige une excellente condition physique, une bonne moralité et, pour les civils, une année d'études supérieures réussie après le bac.",
+    duree: 'Environ 3 ans de formation',
+    series: ['A', 'C', 'D', 'E', 'F', 'G', 'TI', 'GCE Arts', 'GCE Science'],
+    matieres: ['Sport', 'Histoire-Géographie', 'Mathématiques'],
+    competences: ['Leadership', 'Condition physique', 'Discipline', 'Sang-froid'],
+    debouches: ["Officier de l'Armée de terre", 'Officier de marine', "Officier de l'Armée de l'air", 'Officier de gendarmerie'],
+    ecoles: ['emia'],
   },
 ];
 

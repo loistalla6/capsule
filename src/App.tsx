@@ -13,6 +13,7 @@ const Filieres = lazy(() => import('./pages/Filieres'));
 const FiliereDetail = lazy(() => import('./pages/FiliereDetail'));
 const Ecoles = lazy(() => import('./pages/Ecoles'));
 const Mentors = lazy(() => import('./pages/Mentors'));
+const Guide = lazy(() => import('./pages/Guide'));
 const Profile = lazy(() => import('./pages/Profile'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="filieres/:id" element={<FiliereDetail />} />
               <Route path="ecoles" element={<Ecoles />} />
               <Route path="mentors" element={<Mentors />} />
+              <Route path="guide" element={<Guide />} />
               <Route path="profil" element={<Profile />} />
               <Route path="*" element={<NotFound />} />
             </Route>

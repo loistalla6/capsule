@@ -14,6 +14,7 @@ import { useAppStore } from '../store/useAppStore';
 import FiliereCard from '../components/FiliereCard';
 import CardGrid from '../components/CardGrid';
 import NotFound from './NotFound';
+import { accesColor } from '../lib/text';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -107,12 +108,22 @@ export default function FiliereDetail() {
                       <Typography sx={{ fontWeight: 700 }}>
                         {e.sigle} <Typography component="span" color="text.secondary" variant="body2">· {e.ville}{e.pays ? `, ${e.pays}` : ''}</Typography>
                       </Typography>
-                      <Chip size="small" label={e.acces} color={e.acces === 'Sur dossier' ? 'success' : 'warning'} variant="outlined" />
+                      <Chip size="small" label={e.acces} color={accesColor(e.acces)} variant="outlined" />
                     </Stack>
                     <Typography variant="body2" color="text.secondary">
                       {e.nom}
                       {e.tutelle ? ` (${e.tutelle})` : ''}
                     </Typography>
+                    {e.admission && (
+                      <Typography variant="body2" sx={{ mt: 0.5, fontSize: 13 }}>
+                        <strong>Admission :</strong> {e.admission}
+                      </Typography>
+                    )}
+                    {e.site && (
+                      <Link href={e.site} target="_blank" rel="noopener noreferrer" variant="body2">
+                        Site officiel ↗
+                      </Link>
+                    )}
                   </Box>
                 );
               })}

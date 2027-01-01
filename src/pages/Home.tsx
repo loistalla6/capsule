@@ -5,6 +5,7 @@ import PsychologyRounded from '@mui/icons-material/PsychologyRounded';
 import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import AccountBalanceRounded from '@mui/icons-material/AccountBalanceRounded';
 import GroupsRounded from '@mui/icons-material/GroupsRounded';
+import MenuBookRounded from '@mui/icons-material/MenuBookRounded';
 import WifiOffRounded from '@mui/icons-material/WifiOffRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import { FILIERES } from '../data/filieres';
@@ -17,6 +18,7 @@ const FEATURES = [
   { icon: <PsychologyRounded />, title: "Test d'orientation", text: `${QUESTIONS.length} questions pour révéler ton profil d'intérêts (méthode RIASEC).`, to: '/test' },
   { icon: <SchoolRounded />, title: 'Fiches filières', text: `${FILIERES.length} filières expliquées : contenu, séries conseillées, débouchés.`, to: '/filieres' },
   { icon: <AccountBalanceRounded />, title: 'Écoles & universités', text: `${ECOLES.length} établissements, leurs villes et leur mode d'admission.`, to: '/ecoles' },
+  { icon: <MenuBookRounded />, title: 'Guide des concours', text: 'Calendrier, dossiers, conseils et sources officielles pour préparer ton entrée.', to: '/guide' },
   { icon: <GroupsRounded />, title: 'Mentorat', text: 'Des professionnels qui partagent leur parcours et répondent à tes questions.', to: '/mentors' },
 ];
 

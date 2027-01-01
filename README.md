@@ -8,8 +8,9 @@ Application web progressive (PWA) qui aide les lycéens camerounais à choisir l
 
 - **Test d'orientation** : 36 questions (modèle RIASEC de Holland), progression sauvegardée, raccourcis clavier.
 - **Résultats** : code d'intérêts, graphique radar, filières classées par compatibilité (profil, série, matières préférées), export **PDF** et partage.
-- **26 fiches filières** : contenu, durée, séries conseillées, matières clés, débouchés, écoles.
-- **27 établissements** : recherche par nom, ville et mode d'admission.
+- **35 fiches filières** : contenu, durée, séries conseillées, matières clés, débouchés, écoles.
+- **49 établissements** (grandes écoles, 11 universités d'État, privés) : recherche par nom, ville, statut et mode d'admission, conditions vérifiées et sites officiels.
+- **Guide des concours** : calendrier, démarches, FAQ et sources.
 - **Mentorat** (démo) : profils d'exemple et demandes enregistrées sur l'appareil.
 - **Profil** : classe, série, matières, historique des tests, favoris, thème clair/sombre.
 - **PWA** : installable, fonctionne hors connexion, mise à jour proposée à l'utilisateur.
@@ -37,13 +38,21 @@ src/
   lib/         moteur de recommandation RIASEC, export PDF, utilitaires
   store/       état global persistant (Zustand)
   components/  mise en page, cartes, radar, invite de mise à jour
-  pages/       Accueil, Test, Résultats, Filières, Écoles, Mentors, Profil
+  pages/       Accueil, Test, Résultats, Filières, Écoles, Guide, Mentors, Profil
 ```
 
 Pour ajouter une filière ou une école, il suffit de compléter `src/data/filieres.ts` ou `src/data/ecoles.ts`
 (les tests vérifient que chaque filière pointe vers des écoles existantes).
 
 ## Déploiement
+
+**Firebase Hosting** (principal) :
+
+```bash
+npm run deploy:firebase
+```
+
+**GitHub Pages** :
 
 ```bash
 npm run deploy     # build avec le bon chemin (/capsule/) puis publication sur la branche gh-pages

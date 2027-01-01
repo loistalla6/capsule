@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "deploy": "BASE_PATH=/capsule/ npm run build && cp dist/index.html dist/404.html && touch dist/.nojekyll && gh-pages -d dist -t -m \"Déploiement GitHub Pages\""
+    "deploy": "BASE_PATH=/capsule/ npm run build && cp dist/index.html dist/404.html && touch dist/.nojekyll && gh-pages -d dist -t -m \"Déploiement GitHub Pages\"",
+    "deploy:firebase": "npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

@@ -20,6 +20,7 @@ import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import AccountBalanceRounded from '@mui/icons-material/AccountBalanceRounded';
 import PersonRounded from '@mui/icons-material/PersonRounded';
 import GroupsRounded from '@mui/icons-material/GroupsRounded';
+import MenuBookRounded from '@mui/icons-material/MenuBookRounded';
 import DarkModeRounded from '@mui/icons-material/DarkModeRounded';
 import LightModeRounded from '@mui/icons-material/LightModeRounded';
 import Logo from './Logo';
@@ -31,6 +32,7 @@ const NAV = [
   { to: '/test', label: 'Test', icon: <PsychologyRounded /> },
   { to: '/filieres', label: 'Filières', icon: <SchoolRounded /> },
   { to: '/ecoles', label: 'Écoles', icon: <AccountBalanceRounded /> },
+  { to: '/guide', label: 'Guide', icon: <MenuBookRounded />, desktopOnly: true },
   { to: '/mentors', label: 'Mentors', icon: <GroupsRounded />, desktopOnly: true },
   { to: '/profil', label: 'Profil', icon: <PersonRounded /> },
 ];

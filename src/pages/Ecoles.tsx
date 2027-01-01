@@ -1,21 +1,24 @@
 import { useMemo, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { Box, Card, Chip, Container, InputAdornment, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Box, Card, Chip, Container, InputAdornment, Link, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import PlaceRounded from '@mui/icons-material/PlaceRounded';
 import { ECOLES } from '../data/ecoles';
 import { FILIERES } from '../data/filieres';
-import { normalize } from '../lib/text';
+import { accesColor, normalize } from '../lib/text';
 import CardGrid from '../components/CardGrid';
 import PageHeader from '../components/PageHeader';
 
 const VILLES = Array.from(new Set(ECOLES.map((e) => e.ville))).sort((a, b) => a.localeCompare(b));
-const ACCES = ['Concours', 'Sur dossier', 'Concours post-licence'] as const;
+const ACCES = ['Concours', 'Sur dossier', 'Concours post-licence', 'Se renseigner'] as const;
+const STATUTS = ['Public', 'Privé', 'Inter-États'] as const;
 
 export default function Ecoles() {
   const [q, setQ] = useState('');
   const [ville, setVille] = useState('');
   const [acces, setAcces] = useState('');
+  const [statut, setStatut] = useState('');
 
   const list = useMemo(() => {
     const needle = normalize(q);
@@ -23,15 +26,16 @@ export default function Ecoles() {
       (e) =>
         (!ville || e.ville === ville) &&
         (!acces || e.acces === acces) &&
+        (!statut || e.statut === statut) &&
         (!needle || normalize([e.sigle, e.nom, e.tutelle ?? '', e.description].join(' ')).includes(needle)),
     );
-  }, [q, ville, acces]);
+  }, [q, ville, acces, statut]);
 
   return (
     <Container maxWidth="lg">
       <PageHeader
         title="Écoles & universités"
-        subtitle="Les principaux établissements publics d'enseignement supérieur, leur ville et leur mode d'admission."
+        subtitle="Grandes écoles, universités d'État et établissements privés : ville, statut, conditions d'admission et site officiel."
       />
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mb: 3 }}>
         <TextField
@@ -46,6 +50,14 @@ export default function Ecoles() {
           {VILLES.map((v) => (
             <MenuItem key={v} value={v}>
               {v}
+            </MenuItem>
+          ))}
+        </TextField>
+        <TextField select label="Statut" value={statut} onChange={(e) => setStatut(e.target.value)} sx={{ minWidth: { md: 150 } }}>
+          <MenuItem value="">Tous</MenuItem>
+          {STATUTS.map((st) => (
+            <MenuItem key={st} value={st}>
+              {st}
             </MenuItem>
           ))}
         </TextField>
@@ -71,7 +83,7 @@ export default function Ecoles() {
                 <Typography variant="h6" component="h2">
                   {e.sigle}
                 </Typography>
-                <Chip size="small" label={e.acces} color={e.acces === 'Sur dossier' ? 'success' : 'warning'} variant="outlined" />
+                <Chip size="small" label={e.acces} color={accesColor(e.acces)} variant="outlined" />
               </Stack>
               <Typography variant="body2" sx={{ fontWeight: 500 }}>
                 {e.nom}
@@ -87,6 +99,16 @@ export default function Ecoles() {
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5, flex: 1 }}>
                 {e.description}
               </Typography>
+              {e.admission && (
+                <Typography variant="body2" sx={{ mt: 1, fontSize: 13 }}>
+                  <strong>Admission :</strong> {e.admission}
+                </Typography>
+              )}
+              {e.site && (
+                <Link href={e.site} target="_blank" rel="noopener noreferrer" variant="body2" sx={{ mt: 1, display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+                  Site officiel <OpenInNewRounded sx={{ fontSize: 14 }} />
+                </Link>
+              )}
               {filieres.length > 0 && (
                 <Box sx={{ mt: 2, display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
                   {filieres.map((f) => (
@@ -100,7 +122,7 @@ export default function Ecoles() {
       </CardGrid>
       {!list.length && <Box sx={{ py: 8, textAlign: 'center', color: 'text.secondary' }}>Aucun établissement trouvé.</Box>}
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 4 }}>
-        Liste non exhaustive. Les instituts privés agréés par le MINESUP proposent aussi de nombreuses formations (BTS, licences).
+        Liste non exhaustive. De nombreux instituts privés agréés par le MINESUP proposent aussi des BTS et des licences : vérifie toujours l'agrément d'un établissement privé avant de t'inscrire.
       </Typography>
     </Container>
   );
